@@ -29,6 +29,7 @@ Production serving also passed checks for HTML, JavaScript assets, SPA routing, 
 - Updated Mongoose and local MongoDB testing tooling after dependency checks found advisories in the older driver.
 - Centralized the local MongoDB binary cache and allowed a longer first-run download timeout. The first Windows download may take several minutes; subsequent runs reuse the cache.
 - Verified with a regression test that a stale document save cannot remove a concurrently added internal note.
+- Fixed a pagination race exposed by Ubuntu CI: the initial empty search debounce could reset a quick Next page click. The debounce now runs only when the search text actually changes; the pagination browser scenario covers the behavior.
 
 ## Reproduce
 
